@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>The Intelligent Investor · Reader</title>
+  <link rel="stylesheet" href="reader.css">
+  <script src="book.js" defer></script>
+  <script src="weread-comments.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body class="investor-reader">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="book-title" href="#introduction">The Intelligent Investor</a>
+      <div class="reader-width" id="reader-width" hidden>
+        <label for="reader-text-width">Text width</label>
+        <input id="reader-text-width" type="range" step="1">
+        <button id="reset-reader-text-width" class="explain-button secondary-button" type="button" aria-label="Reset text width">Reset</button>
+      </div>
+      <span class="masthead-label">English <span id="reader-languages" hidden><span aria-hidden="true">/</span> <span lang="zh-Hans">简体中文</span></span></span>
+    </div>
+  </header>
+
+  <main class="layout" id="top">
+    <nav class="contents" aria-label="Table of contents">
+      <div class="contents-toolbar">
+        <p class="label">Contents</p>
+        <select class="contents-mobile" id="chapter-select" aria-label="Choose a chapter"></select>
+        <button class="contents-mobile contents-toggle" id="contents-toggle" type="button"
+                aria-expanded="false" aria-controls="contents-links">Outline</button>
+      </div>
+      <div id="contents-links"></div>
+    </nav>
+
+    <article class="text" id="reading-text" aria-labelledby="chapter-title">
+      <header class="chapter">
+        <p class="label part" id="chapter-part"></p>
+        <h1 id="chapter-title" tabindex="-1"></h1>
+        <p class="chapter-zh" id="chapter-zh" lang="zh-Hans" hidden></p>
+        <p class="byline" id="chapter-byline"></p>
+      </header>
+      <p class="reader-tip" id="reader-tip">Select a sentence for its Chinese counterpart and passage notes.</p>
+      <details id="chapter-outline" class="chapter-outline" hidden>
+        <summary>In this chapter</summary>
+        <nav id="chapter-outline-links" aria-label="Sections in this chapter"></nav>
+      </details>
+      <details id="chapter-chinese" class="chapter-notes" hidden>
+        <summary>Captured Chinese chapter</summary>
+        <div id="chapter-chinese-text" class="chapter-chinese-text" lang="zh-Hans"></div>
+      </details>
+      <div id="passage"></div>
+      <details id="chapter-notes" class="chapter-notes" hidden>
+        <summary>Chapter notes <span id="note-count"></span></summary>
+        <div id="note-list"></div>
+      </details>
+      <footer class="reading-footer" id="reading-footer" hidden>
+        <nav id="chapter-steps" class="chapter-steps" aria-label="Chapter navigation">
+          <a id="previous-chapter" hidden></a>
+          <a id="next-chapter" hidden></a>
+        </nav>
+        <p class="end"><a id="pdf-edition" target="_blank" rel="noopener">English PDF</a> <span id="pdf-divider" aria-hidden="true">·</span> <a id="online-edition" target="_blank" rel="noopener">Open Chinese edition</a></p>
+      </footer>
+      <noscript><p>Enable JavaScript to use the reader.</p></noscript>
+    </article>
+
+    <aside class="translation" id="translation" aria-labelledby="translation-title">
+      <div class="translation-header">
+        <h2 class="label" id="translation-title">Chinese translation</h2>
+        <button id="clear" class="icon-button" type="button" aria-label="Close translation" hidden>×</button>
+      </div>
+      <div id="translation-live" aria-live="polite" aria-atomic="true">
+        <p class="empty" id="empty">Select a sentence to view its Chinese counterpart.</p>
+        <div id="selected" hidden>
+          <p id="selected-english" hidden></p>
+          <p id="alignment-note" class="alignment-note" hidden></p>
+          <p id="chinese" class="chinese" lang="zh-Hans"></p>
+          <p id="edition-note" class="edition-note" hidden></p>
+          <p id="passage-source" class="edition-note"></p>
+          <p id="weread-highlight" class="edition-note" hidden></p>
+        </div>
+      </div>
+      <details id="context" class="context" hidden>
+        <summary>Chinese paragraph context</summary>
+        <p id="context-text" class="chinese" lang="zh-Hans"></p>
+      </details>
+      
+      <p class="edition-note">Codex Explain is available in the local reader.</p>
+      <div class="translation-footer" id="controls" hidden>
+        <a id="source" target="_blank" rel="noopener"></a>
+        <span class="sentence-controls">
+          <button id="prev" class="icon-button" type="button" aria-label="Previous sentence">‹</button>
+          <span id="progress"></span>
+          <button id="next" class="icon-button" type="button" aria-label="Next sentence">›</button>
+        </span>
+      </div>
+      <details id="weread-comments" class="context weread-inline" hidden>
+        <summary>WeRead comments <span class="weread-count" id="weread-comment-count"></span></summary>
+        <div id="weread-comment-list"></div>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
